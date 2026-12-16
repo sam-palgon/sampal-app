@@ -86,8 +86,12 @@ if (fonts.length) {
         <div class="pc-back">
           <div class="stamp" aria-hidden="true">${stamp}</div>
           <div class="postmark" aria-hidden="true">${esc(site.city.toUpperCase())} ${esc(site.region)}<br/>${esc(String(a.launched).toUpperCase())}<br/>${esc(statusLabel[a.status] ?? "")}</div>
-          <p class="pc-note"><b>${esc(a.name)}</b> — ${esc(a.tagline)}<br/>${esc(a.note)}<span class="sig">— ${esc(site.owner)}</span></p>
-          <div class="pc-to"><span>To: ${esc(host(a.url)).replace(/\.(?=[^.]+\.[^.]+$)/, ".<wbr>")}</span><a class="pc-cta" href="${esc(a.url)}" target="_blank" rel="noopener">Visit ↗</a></div>
+          <div class="pc-msg">
+            <p class="pc-title"><b>${esc(a.name)}</b> ${esc(a.tagline)}</p>
+            <p class="pc-note">${esc(a.note)}</p>
+            <span class="sig">— ${esc(site.owner)}</span>
+          </div>
+          <div class="pc-to"><span class="pc-addr"><small>To</small>${esc(host(a.url))}</span><a class="pc-cta" href="${esc(a.url)}" target="_blank" rel="noopener">Visit ${esc(a.name)} ↗</a></div>
         </div>
       </article>`;
   };
