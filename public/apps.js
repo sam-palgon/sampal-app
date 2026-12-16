@@ -29,7 +29,7 @@ export const apps = [
     name: "Window Valet",
     launched: "Oct 2026", // shown on the buoy + postmark
     tagline: "Your windows, parked.",
-    note: "Plug in a screen and every window moves back to where you had it. On Mac and Windows.",
+    note: "I used to spend my first few minutes at the desk dragging windows back into place, so I built a valet to do it for me. Plug in a screen and everything is right where you left it, on Mac and Windows.",
     status: "live",
     url: "https://windowvalet.sampal.app",
     // The app's own identity, taken from its icon and website.
@@ -48,7 +48,7 @@ export const apps = [
     name: "MessageTrunk",
     launched: "Dec 2026",
     tagline: "All your messages. Not even we can read them.",
-    note: "iMessage, WhatsApp, email and Roam in one inbox, on every device. Encrypted on your Mac, readable only on your devices.",
+    note: "My messages were scattered across iMessage, WhatsApp, email and Roam, for work and family, so I built one inbox for all of them. And since it isn't limited to what any one app allows, it can do more: AI already sorts who needs you, and replies that sound like you and messages scheduled weeks ahead are on the way.",
     status: "beta",
     url: "https://trymessagetrunk.sampal.app",
     brand: {
