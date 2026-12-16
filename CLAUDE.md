@@ -8,11 +8,10 @@ Sam's personal landing page for every app Sam builds. Static site, no build step
 
 ## Releasing
 
-Deploys run locally from Sam's machine with Wrangler (already logged in via `npx wrangler login`).
+Merging to `main` deploys automatically: Cloudflare Workers Builds (connected 2026-12-16) runs `npx wrangler deploy` on every push to `main`, uploading `public/` to the `sampal-app` Worker, which serves sampal.app. Other branches don't build.
 
 1. Preview locally: `npm run dev` (http://localhost:4321) and check the change.
-2. Commit and push to `main` so GitHub stays the source of truth.
-3. Deploy: `npm run deploy` (runs `npx wrangler deploy`, uploading `public/` to the `sampal-app` Worker, which serves sampal.app).
-4. Confirm the Wrangler output says it deployed, then open https://sampal.app.
+2. Merge to `main` (only when Sam asks to ship).
+3. Confirm the Workers Builds check on the commit passes, then open https://sampal.app.
 
-Only deploy when Sam asks to ship.
+Fallback if builds are down: `npm run deploy` from Sam's machine (Wrangler logged in via `npx wrangler login`).
