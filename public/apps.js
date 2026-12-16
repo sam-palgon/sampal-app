@@ -29,7 +29,7 @@ export const apps = [
     name: "Window Valet",
     launched: "Oct 2026", // shown on the buoy + postmark
     tagline: "Your windows, parked.",
-    note: "Plug in a screen and every window moves back to where you had it. On Mac and Windows.",
+    note: "I used to spend my first few minutes at the desk dragging windows back into place, so I built a valet to do it for me. Plug in a screen and everything is right where you left it, on Mac and Windows.",
     status: "live",
     url: "https://windowvalet.sampal.app",
     // The app's own identity, taken from its icon and website.
