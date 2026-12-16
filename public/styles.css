@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pc-note { margin: 70px 0 0; font-family: var(--hand); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.15; overflow: hidden; }
 .pc-note .sig { display: block; margin-top: 4px; }
 .pc-to { margin-top: auto; padding-top: 10px; border-top: 1.5px solid rgba(14, 59, 74, .2); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pc-to span { font-family: var(--hand); font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-to span { min-width: 0; font-family: var(--hand); font-size: 18px; line-height: 1.1; }
 .pc-cta { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--coral); color: var(--cream); font-weight: 700; font-size: 14px; transition: transform .2s; }
 .pc-cta:hover { transform: rotate(-4deg) scale(1.05); }
 
