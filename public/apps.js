@@ -48,7 +48,7 @@ export const apps = [
     name: "MessageTrunk",
     launched: "Dec 2026",
     tagline: "All your messages. Not even we can read them.",
-    note: "iMessage, WhatsApp, email and Roam in one inbox, on every device. Encrypted on your Mac, readable only on your devices.",
+    note: "Between my businesses and my family, my messages were scattered across iMessage, WhatsApp, email and Roam. So I built one inbox for all of them, on every device. Now I'm caught up with everyone who matters.",
     status: "beta",
     url: "https://trymessagetrunk.sampal.app",
     brand: {
