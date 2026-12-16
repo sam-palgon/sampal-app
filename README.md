@@ -30,12 +30,12 @@ Commit and push — Cloudflare redeploys automatically. Delete its teaser from `
 npm run dev   # http://localhost:4321
 ```
 
-## Deploy (Cloudflare Workers, from your computer)
+## Deploy
 
-One-time: `npx wrangler login` (opens the browser to authorize your Cloudflare account).
+Merging to `main` deploys automatically (Cloudflare Workers Builds runs `npx wrangler deploy`). Check the Workers Builds check on the commit, then open https://sampal.app.
 
-Then every release:
+Manual fallback from your computer (one-time `npx wrangler login`):
 
 ```sh
-npm run deploy   # = npx wrangler deploy → uploads public/ to the sampal-app Worker (sampal.app)
+npm run deploy   # = npx wrangler deploy, uploads public/ to the sampal-app Worker (sampal.app)
 ```
