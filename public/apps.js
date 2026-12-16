@@ -48,7 +48,7 @@ export const apps = [
     name: "MessageTrunk",
     launched: "Dec 2026",
     tagline: "All your messages. Not even we can read them.",
-    note: "Between my businesses and my family, my messages were scattered across iMessage, WhatsApp, email and Roam. So I built one inbox for all of them, on every device. Now I'm caught up with everyone who matters.",
+    note: "My messages were scattered across iMessage, WhatsApp, email and Roam, for work and family, so I built one inbox for all of them. And since it isn't limited to what any one app allows, it can do more: AI already sorts who needs you, and replies that sound like you and messages scheduled weeks ahead are on the way.",
     status: "beta",
     url: "https://trymessagetrunk.sampal.app",
     brand: {
