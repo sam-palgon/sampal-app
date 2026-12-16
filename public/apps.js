@@ -38,6 +38,23 @@ export const apps = [
       screenshot: null, // e.g. "/apps/window-valet/screen.png" (16:10 works best)
     },
   },
+  {
+    id: "messagetrunk",
+    name: "MessageTrunk",
+    launched: "Dec 2026",
+    tagline: "All your messages. Not even we can read them.",
+    note: "iMessage, WhatsApp, email and Roam in one inbox, on every device. Encrypted on your Mac, readable only on your devices.",
+    status: "beta",
+    url: "https://trymessagetrunk.sampal.app",
+    brand: {
+      bg: "#22B04B", // MessageTrunk green (default app icon)
+      fg: "#FFFFFF",
+      logo: "/apps/messagetrunk/logo.png",
+      wordmark: null,
+      font: "Figtree", // MessageTrunk's display font
+      screenshot: "/apps/messagetrunk/screen.webp",
+    },
+  },
 ];
 
 // Messages in bottles — what's coming next. Delete entries as they ship.
