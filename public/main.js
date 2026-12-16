@@ -5,7 +5,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-const brandVars = (b) => `--bg:${b.bg};--fg:${b.fg}${b.font ? `;--app-font:'${b.font}'` : ""}`;
+const brandVars = (b) => `--bg:${b.bg};--bg2:${b.bg2 || b.bg};--fg:${b.fg}${b.font ? `;--app-font:'${b.font}'` : ""}`;
 const host = (url) => { try { return new URL(url).host; } catch { return url; } };
 
 /* ── Copy from config ── */
@@ -68,20 +68,30 @@ if (fonts.length) {
   const statusLabel = { live: "Live", beta: "Beta" };
   const postcard = (a) => {
     const b = a.brand;
-    let front;
-    if (b.screenshot) front = `<img class="shot" src="${esc(b.screenshot)}" alt="${esc(a.name)} screenshot" loading="lazy" />`;
-    else if (b.wordmark) front = `<span class="pc-greet">Greetings from</span><img class="pc-word" src="${esc(b.wordmark)}" alt="${esc(a.name)}" />`;
-    else if (b.logo) front = `<span class="pc-greet">Greetings from</span><img class="pc-logo" src="${esc(b.logo)}" alt="" />`;
-    else front = `<span class="pc-greet">Greetings from</span><span class="pc-name">${esc(a.name)}</span>`;
+    // Picture side: "Greetings from" + the app's own lockup, over its product scene.
+    const icon = b.logo ? `<img class="pc-icon" src="${esc(b.logo)}" alt="" />` : "";
+    const lockup = b.wordmark
+      ? `<img class="pc-word" src="${esc(b.wordmark)}" alt="${esc(a.name)}" />`
+      : `${icon}<span class="pc-name">${esc(a.name)}</span>`;
+    const art = b.scene
+      ? `<img class="pc-scene" src="${esc(b.scene)}" alt="${esc(a.name)} on screen" loading="lazy" />`
+      : b.screenshot
+        ? `<img class="pc-shot" src="${esc(b.screenshot)}" alt="${esc(a.name)} screenshot" loading="lazy" />`
+        : "";
+    const front = `<div class="pc-head${art ? "" : " solo"}"><span class="pc-greet">Greetings from</span><span class="pc-lockup">${lockup}</span></div>${art}`;
     const stamp = b.logo ? `<img src="${esc(b.logo)}" alt="" />` : `<span>${esc(initials(a.name))}</span>`;
     return `
       <article class="postcard" style="${brandVars(b)}" aria-label="${esc(a.name)}">
-        <div class="pc-front">${front}</div>
+        <div class="pc-front${b.scene || b.screenshot ? "" : " plain"}">${front}</div>
         <div class="pc-back">
           <div class="stamp" aria-hidden="true">${stamp}</div>
           <div class="postmark" aria-hidden="true">${esc(site.city.toUpperCase())} ${esc(site.region)}<br/>${esc(String(a.launched).toUpperCase())}<br/>${esc(statusLabel[a.status] ?? "")}</div>
-          <p class="pc-note"><b>${esc(a.name)}</b> — ${esc(a.tagline)}<br/>${esc(a.note)}<span class="sig">— ${esc(site.owner)}</span></p>
-          <div class="pc-to"><span>To: ${esc(host(a.url)).replace(/\.(?=[^.]+\.[^.]+$)/, ".<wbr>")}</span><a class="pc-cta" href="${esc(a.url)}" target="_blank" rel="noopener">Visit ↗</a></div>
+          <div class="pc-msg">
+            <p class="pc-title"><b>${esc(a.name)}</b> ${esc(a.tagline)}</p>
+            <p class="pc-note">${esc(a.note)}</p>
+            <span class="sig">— ${esc(site.owner)}</span>
+          </div>
+          <div class="pc-to"><span class="pc-addr"><small>To</small>${esc(host(a.url))}</span><a class="pc-cta" href="${esc(a.url)}" target="_blank" rel="noopener">Visit ${esc(a.name)} ↗</a></div>
         </div>
       </article>`;
   };

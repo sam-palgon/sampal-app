@@ -3,7 +3,11 @@
 //  Apps appear on the surf timeline in the order listed here,
 //  and each postcard wears that app's own branding.
 //  To add an app: copy an object in `apps`, drop its assets in
-//  /public/apps/<id>/, deploy.
+//  /public/apps/<id>/, merge to main (that deploys).
+//  brand: bg → bg2 is the picture side's gradient, fg its text colour,
+//  logo the square app icon (also the stamp), font a Google Font for the
+//  name, scene a cut-out product image with a transparent background
+//  (or `screenshot` for a plain screenshot).
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
@@ -23,19 +27,20 @@ export const apps = [
   {
     id: "window-valet",
     name: "Window Valet",
-    launched: "2026", // shown on the buoy + postmark, e.g. "Mar 2026"
-    tagline: "Every window, parked perfectly.", // TODO: real tagline
-    note: "Built this one so nobody has to babysit the busywork again. Hand it the keys and go enjoy the beach.", // TODO: personal note, written like a postcard
+    launched: "Oct 2026", // shown on the buoy + postmark
+    tagline: "Your windows, parked.",
+    note: "Plug in a screen and every window moves back to where you had it. On Mac and Windows.",
     status: "live",
-    url: "https://windowvalet.sampal.app", // TODO: confirm live URL
-    // The app's own identity. Swap these for Window Valet's real brand.
+    url: "https://windowvalet.sampal.app",
+    // The app's own identity, taken from its icon and website.
     brand: {
-      bg: "#111111", // picture-side background
-      fg: "#FFFFFF", // text on the picture side
-      logo: null, // e.g. "/apps/window-valet/logo.svg" (square app icon — also used as the stamp)
-      wordmark: null, // e.g. "/apps/window-valet/wordmark.svg"
-      font: null, // e.g. "Poppins" — any Google Font, used for the app name
-      screenshot: null, // e.g. "/apps/window-valet/screen.png" (16:10 works best)
+      bg: "#FFE066", // picture side gradient, top…
+      bg2: "#FF9F1C", // …to bottom (the icon's yellow-to-orange)
+      fg: "#1D1D1F", // text on the picture side
+      logo: "/apps/window-valet/logo.png", // square app icon, also the stamp
+      wordmark: null,
+      font: "Inter", // closest Google Font to its SF Pro
+      scene: "/apps/window-valet/scene.webp", // cut-out product art (transparent background)
     },
   },
   {
@@ -47,12 +52,13 @@ export const apps = [
     status: "beta",
     url: "https://trymessagetrunk.sampal.app",
     brand: {
-      bg: "#22B04B", // MessageTrunk green (default app icon)
+      bg: "#34C760", // MessageTrunk green, light…
+      bg2: "#179A3E", // …to deep
       fg: "#FFFFFF",
       logo: "/apps/messagetrunk/logo.png",
       wordmark: null,
       font: "Figtree", // MessageTrunk's display font
-      screenshot: "/apps/messagetrunk/screen.webp",
+      scene: "/apps/messagetrunk/scene.webp", // desktop + phone, transparent background
     },
   },
 ];
